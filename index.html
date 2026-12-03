@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>網路架構與部署安全｜考前互動簡報</title>
+<style>
+  :root{--bg:#0b111b;--panel:#121e2d;--line:#314359;--ink:#f0f5fc;--soft:#b5c5d9;--cyan:#78deec;--amber:#ffca87;--green:#9bebbc;--rose:#ffa995;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.52}
+  *{box-sizing:border-box}body{margin:0}button,input{font:inherit}a{color:var(--cyan);text-underline-offset:.22em}a:hover{color:white}button{border:1px solid var(--line);border-radius:9px;background:#182635;color:var(--ink);padding:.47em .8em;cursor:pointer}button:hover:not(:disabled){border-color:var(--cyan)}button:disabled{opacity:.42;cursor:default}:focus-visible{outline:2px solid var(--amber);outline-offset:4px}::selection{background:var(--cyan);color:var(--bg)}[hidden]{display:none!important}
+  .top,.bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(14px,4vw,64px);background:#0d1622}.top{border-bottom:1px solid var(--line)}.bottom{border-top:1px solid var(--line);position:relative}.top__actions,.bottom__actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.brand{font-weight:800;letter-spacing:.04em}.top a{font-size:.9rem}.bottom__topic{color:var(--soft);font-size:.9rem}.counter{min-width:65px;text-align:center;color:var(--soft);font-variant-numeric:tabular-nums}.progress{position:absolute;top:-2px;left:0;width:100%;height:3px;appearance:none;border:0;background:transparent}.progress::-webkit-progress-bar{background:transparent}.progress::-webkit-progress-value{background:var(--cyan)}.progress::-moz-progress-bar{background:var(--cyan)}
+  body.enhanced{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto}body.enhanced main{overflow:auto;overscroll-behavior:contain}.slide{min-height:100%;max-width:1370px;margin:auto;padding:clamp(24px,4.5vw,68px) clamp(18px,6vw,98px) 34px;user-select:text;scroll-margin-top:12px}.slide:not(.hero){display:flex;flex-direction:column}.slide-content{width:100%;margin-block:auto}.topic{display:block;color:var(--cyan);font-weight:800;letter-spacing:.115em;font-size:.77rem;margin:0 0 8px}.slide h2{font-size:clamp(1.7rem,3.5vw,3.28rem);letter-spacing:-.035em;line-height:1.13;margin:0 0 10px;overflow-wrap:anywhere}.lead{color:var(--soft);font-size:clamp(1rem,1.55vw,1.25rem);margin:0 0 clamp(12px,2vw,28px)}.source{margin:18px 0 0;color:var(--soft);font-size:.79rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:12px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(12px,1.55vw,22px);min-width:0}.panel h3{margin:0 0 5px;font-size:clamp(1rem,1.85vw,1.45rem);color:var(--cyan);line-height:1.26}.panel p{margin:0}.panel p+p{margin-top:8px}.panel ul{margin:6px 0 0;padding-left:1.35em}.warm h3,.trap strong{color:var(--amber)}.trap{margin:12px 0 0;border-left:3px solid var(--amber);background:#211e21;padding:9px 13px;border-radius:0 8px 8px 0}.trap p{margin:0}.good{color:var(--green)}.muted{color:var(--soft)}.nowrap{white-space:nowrap}code{font-family:Consolas,"Liberation Mono",monospace;color:var(--cyan);font-size:.96em;overflow-wrap:anywhere}
+  table{width:100%;border-collapse:collapse;font-size:clamp(.88rem,1.37vw,1.09rem);text-align:left}caption{text-align:left;color:var(--soft);padding:0 0 7px;font-size:.86rem}th,td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}thead th{color:var(--cyan);background:#182736}tbody th{font-weight:750}tbody tr:nth-child(even){background:#111e2c}.table-wrap{border:1px solid var(--line);border-radius:10px;overflow:auto}tbody tr:last-child>*{border-bottom:0}.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.flow{display:flex;align-items:stretch;gap:8px;margin:0 0 13px}.flow .panel{flex:1}.arrow{margin:auto 0;color:var(--cyan);font-size:1.35rem}.quick{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}.quick button[aria-pressed=true]{background:var(--cyan);color:var(--bg);border-color:var(--cyan);font-weight:800}.quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}.quiz-options button{text-align:left}.quiz-options button[data-state=right]{border-color:var(--green);background:#153628}.quiz-options button[data-state=wrong]{border-color:var(--rose);background:#3d2626}.feedback{min-height:3.2em;margin:0;padding:8px 12px;background:var(--panel);border-left:3px solid var(--cyan);border-radius:0 6px 6px 0}.feedback[data-state=right]{border-color:var(--green)}.feedback[data-state=wrong]{border-color:var(--rose)}.figure{margin:0}.figure figcaption{color:var(--soft);font-size:.85rem}.packet{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px;margin:0 0 8px}.packet p{margin:3px 0}.packet b{color:var(--cyan)}
+  .hero{position:relative;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(15px,4vw,74px);background:radial-gradient(ellipse at 79% 52%,#173343 0%,transparent 58%)}.hero h1{font-size:clamp(2.5rem,5.5vw,5.5rem);line-height:1.04;letter-spacing:-.055em;margin:0 0 16px}.hero .lead{max-width:34ch}.start{background:var(--cyan);color:#071521;border-color:var(--cyan);font-weight:800}.hero .source{max-width:38ch}.rack{display:grid;gap:8px;list-style:none;margin:0;padding:0;transform:perspective(900px) rotateY(-11deg)}.rack li{display:grid;grid-template-columns:3em 1fr 1em;gap:9px;align-items:center;border:1px solid #3b6475;border-radius:8px;padding:clamp(7px,1.2vw,14px) 12px;background:linear-gradient(110deg,#173748,#121f31);font-size:clamp(.8rem,1.4vw,1.1rem);box-shadow:0 9px 18px #050b1340}.rack b{color:var(--cyan);font-family:Consolas,monospace}.rack i{height:7px;width:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #9bebbc70}.rack li:nth-child(3n) i{background:var(--amber)}
+  dialog{width:min(700px,calc(100% - 28px));max-height:86vh;padding:18px;border:1px solid var(--line);border-radius:14px;color:var(--ink);background:var(--panel)}dialog::backdrop{background:#020911c9}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.dialog-head h2{margin:0}.toc{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:12px 0 0;padding:0;list-style:none}.toc button{width:100%;text-align:left}.toc button[aria-current=page]{border-color:var(--cyan);color:var(--cyan)}
+  @media(min-width:850px) and (max-height:750px){.slide{padding-top:24px;padding-bottom:22px}.lead{margin-bottom:13px}.panel{padding:12px 15px}.source{margin-top:11px}th,td{padding-top:6px;padding-bottom:6px}}
+  @media(max-width:680px){.brand{font-size:.82rem}.top{padding:8px 12px}.top__actions{gap:5px}.top button,.top a{font-size:.76rem}#fullscreen{display:none}.bottom__topic{display:none}.bottom__actions{margin:auto}.hero{grid-template-columns:1fr;align-content:center}.rack{transform:none}.rack li{padding:4px 9px}.hero .source{margin-top:10px}.cols-4,.quiz-options,.toc{grid-template-columns:1fr 1fr}.flow{flex-wrap:wrap}.flow .panel{flex-basis:26%}.flow .panel h3{overflow-wrap:anywhere}.arrow{font-size:1.05rem}.table-wrap table{min-width:460px}}
+  @media(max-width:350px){.quiz-options,.toc{grid-template-columns:1fr}.brand{display:none}.top__actions{width:100%;justify-content:space-between}}
+  @media print{body.enhanced{display:block;height:auto}body.enhanced main{overflow:visible}.top,.bottom,dialog,.quick,.quiz-options,.start{display:none!important}.slide,.slide[hidden]{display:block!important;color:#111;background:white;min-height:0;padding:12mm 8mm;break-after:page}.slide:last-child{break-after:auto}.hero,.panel,.packet,.trap,.feedback,thead th,tbody tr:nth-child(even),.rack li{background:white;color:#111;box-shadow:none}.topic,.panel h3,thead th,.source,.lead,.muted,a,code,.rack b,.packet b,.figure figcaption{color:#253d50}.rack{display:none}.table-wrap{overflow:visible}.table-wrap table{min-width:0}}
+</style>
+</head>
+<body>
+<header class="top" aria-label="簡報功能列">
+  <span class="brand">網路架構與部署安全</span>
+  <div class="top__actions"><button id="toc-open" type="button" aria-haspopup="dialog">目錄</button><button id="fullscreen" type="button">全螢幕</button><a href="mock-exam.html">模擬考</a></div>
+</header>
+<noscript><p style="padding:0 1em">目前以連續閱讀模式顯示。啟用 JavaScript 可切換投影片並操作自測。</p></noscript>
+<main id="deck" aria-label="投影片">
+  <section class="slide hero" id="start" data-topic="開始">
+    <div><p class="topic">第 2 天與第 3 天｜考前複習</p><h1>網路架構<br>與部署安全</h1><p class="lead">從線路、封包到登入會話，練習辨認受影響的對象，並選出對應的防護位置。</p><button type="button" class="start" data-go="method">開始複習</button><p class="source">← → 或下方按鈕翻頁。可直接拖曳選取投影片文字。</p></div>
+    <ol class="rack" aria-label="OSI 七層">
+      <li><b>L7</b><span>應用層</span><i aria-hidden="true"></i></li><li><b>L6</b><span>表現層</span><i aria-hidden="true"></i></li><li><b>L5</b><span>會議層</span><i aria-hidden="true"></i></li><li><b>L4</b><span>傳輸層</span><i aria-hidden="true"></i></li><li><b>L3</b><span>網路層</span><i aria-hidden="true"></i></li><li><b>L2</b><span>資料鏈結層</span><i aria-hidden="true"></i></li><li><b>L1</b><span>實體層</span><i aria-hidden="true"></i></li>
+    </ol>
+  </section>
+  <section class="slide" id="method" data-topic="分層判斷"><div class="slide-content">
+    <p class="topic">分層判斷</p><h2>先看哪個對象出了問題</h2><p class="lead">同樣是「連不上」，可能卡在頻寬、TCP 連線狀態或應用程式。</p>
+    <div class="flow"><article class="panel"><h3>辨認線索</h3><p>MAC、來源 IP、半開連線、Token、資料權限。</p></article><span class="arrow" aria-hidden="true">→</span><article class="panel"><h3>定位對象</h3><p>交換器表格、封包欄位、連線狀態、登入會話、業務資料。</p></article><span class="arrow" aria-hidden="true">→</span><article class="panel"><h3>配對防護</h3><p>選擇實際能辨認或攔阻問題的位置。</p></article></div>
+    <div class="trap"><p><strong>先試一題</strong>　DNS 和 HTTP 都會失敗，外線已滿但伺服器 CPU 正常。先處理哪裡？</p></div><details class="panel" style="margin-top:9px"><summary>展開判斷</summary><p>先看外部線路與上游。CPU 正常且多個服務同時中斷，題目的直接線索是外線頻寬。</p></details>
+  </div></section>
+  <section class="slide" id="osi" data-topic="分層判斷"><div class="slide-content">
+    <p class="topic">分層判斷</p><h2>OSI 七層的攻擊與防護</h2><p class="lead">L5、L6 用於辨識概念。實際的 Web Session、TLS 及壓縮要再看協定和實作位置。</p>
+    <div class="table-wrap" tabindex="0"><table aria-label="七層風險對照"><thead><tr><th scope="col">層級</th><th scope="col">常考線索</th><th scope="col">風險與優先防護</th></tr></thead><tbody>
+      <tr><th scope="row">L7 應用</th><td>HTTP、DNS、郵件、資料授權</td><td>越權、注入、HTTP Flood → 逐筆授權、參數化查詢、限速／WAF</td></tr>
+      <tr><th scope="row">L6 表現</th><td>表示、編碼、壓縮、加解密</td><td>弱密碼學或壓縮側通道 → 適當密碼學機制，依情境處理壓縮</td></tr>
+      <tr><th scope="row">L5 會議</th><td>對話控制、控制 Token、同步點</td><td>以會話管理理解 Token 風險 → 隨機識別碼、更新與伺服器端失效</td></tr>
+      <tr><th scope="row">L4 傳輸</th><td>TCP／UDP、Port、連線狀態</td><td>SYN Flood → SYN Cookies、連線管理與限速</td></tr>
+      <tr><th scope="row">L3 網路</th><td>IP、路由器、跨網段</td><td>來源 IP 偽造 → 入口／出口來源過濾</td></tr>
+      <tr><th scope="row">L2 鏈結</th><td>Frame、MAC、交換器、ARP</td><td>MAC Flooding／ARP Spoofing → Port Security／DAI</td></tr>
+      <tr><th scope="row">L1 實體</th><td>Bit、線材、Hub、訊號</td><td>竊聽、斷線、干擾 → 實體管控、備援、適當媒介與通訊加密</td></tr>
+    </tbody></table></div><p class="source">第 2 天，第 1–3、5–8 頁。第 3 天，第 1–4 頁。</p>
+  </div></section>
+  <section class="slide" id="media" data-topic="實體與鏈結"><div class="slide-content">
+    <p class="topic">實體與鏈結</p><h2>線材要同時看距離與干擾</h2><p class="lead">訊號傳得穩，與通訊內容保密，是兩項不同的要求。</p>
+    <div class="grid"><article class="panel"><h3>UTP</h3><p>成本較低、佈線方便，常見於一般辦公室。</p></article><article class="panel"><h3>STP</h3><p>遮蔽可降低電磁干擾，工廠或馬達附近要注意施工與接地。</p></article><article class="panel"><h3>光纖</h3><p>高頻寬、長距離且抗電磁干擾，適合跨建築與骨幹。線路仍需實體管控。</p></article></div>
+    <div class="trap"><p><strong>規格常考</strong>　Cat5e／Cat6 的 1 Gbps 常見 100 m。Cat6 的 10 Gbps 依佈線條件，Cat6A 的 10 Gbps 為 100 m，Cat8 的 25／40 Gbps 通道約 30 m。同軸電纜常見於有線電視及早期共享網路。</p></div><p class="source">第 2 天，第 2 頁。</p>
+  </div></section>
+  <section class="slide" id="ethernet" data-topic="實體與鏈結"><div class="slide-content">
+    <p class="topic">實體與鏈結</p><h2>乙太網路與 Wi-Fi 如何共用媒介</h2><p class="lead">先辨別傳統半雙工乙太網路、現代全雙工交換網路與共享無線環境。</p>
+    <div class="grid"><article class="panel"><h3>CSMA/CD</h3><p>傳統共享半雙工 Ethernet。傳送時可偵測碰撞，發生碰撞後退避。現代全雙工交換式 Ethernet 使用不同的傳送環境。</p></article><article class="panel"><h3>CSMA/CA</h3><p>Wi-Fi 用媒介偵聽與退避降低碰撞機率。A、C 彼此聽不到，卻都能傳給 B，形成隱藏節點情境。</p></article><article class="panel"><h3>RTS／CTS 與 NAV</h3><p>RTS／CTS 可減輕隱藏節點的影響，視情境使用。NAV 用時間資訊表示媒介預計保留多久。</p></article></div>
+    <div class="trap"><p><strong>Frame 題</strong>　LLC 負責邏輯控制，MAC 涉及媒介存取與定址。FCS／CRC 偵測傳輸錯誤。Byte Stuffing 為特殊控制位元組加跳脫資訊。HDLC Bit Stuffing 在連續五個 <code>1</code> 後插入 <code>0</code>。</p></div><p class="source">第 2 天，第 2–3 頁。</p>
+  </div></section>
+  <section class="slide" id="hop" data-topic="實體與鏈結"><div class="slide-content">
+    <p class="topic">實體與鏈結</p><h2>ARP 查的是這一跳的 MAC</h2><p class="lead">切換目的地，觀察主機送出 Frame 時的 MAC 與封包的目的 IP。</p>
+    <div class="quick" aria-label="選擇目的地"><button type="button" data-hop="local" aria-pressed="true">同網段 IPv4</button><button type="button" data-hop="remote" aria-pressed="false">跨網段 IPv4</button></div>
+    <figure class="figure"><div class="flow"><div class="panel"><h3>來源主機</h3><p><code>192.168.10.18</code></p></div><span class="arrow" aria-hidden="true">→</span><div class="panel" id="hop-gateway" hidden><h3>預設閘道器</h3><p><code>192.168.10.1</code></p></div><span class="arrow" id="hop-arrow" aria-hidden="true" hidden>→</span><div class="panel"><h3>最終目的地</h3><p id="hop-destination"><code>192.168.10.42</code></p></div></div>
+    <div class="packet" aria-live="polite"><p><b>ARP 查詢／Frame 目的 MAC</b>　<span id="hop-mac">查同網段目的主機的 MAC</span></p><p><b>封包目的 IP</b>　<code id="hop-ip">192.168.10.42</code></p></div><figcaption>示例假設主機在 <code>192.168.10.0/24</code>。跨網段時，會查閘道器的 MAC，封包目的 IP 仍是遠端主機。</figcaption></figure><p class="source">第 2 天，第 3 頁。</p>
+  </div></section>
+  <section class="slide" id="l2" data-topic="實體與鏈結"><div class="slide-content">
+    <p class="topic">實體與鏈結</p><h2>MAC 表、ARP 快取、IP 欄位</h2><p class="lead">三種線索看起來都在談位址，防護的資料結構卻不同。</p>
+    <div class="table-wrap" tabindex="0"><table aria-label="三種位址風險"><thead><tr><th scope="col">觀察到什麼</th><th scope="col">分類</th><th scope="col">防護位置</th></tr></thead><tbody>
+      <tr><th scope="row">交換器從單一埠學到大量來源 MAC，未知單播泛洪增加</th><td>MAC Flooding</td><td>交換器 Port Security、限制 MAC 學習量</td></tr>
+      <tr><th scope="row">主機把閘道器 IP 對應到異常 MAC</th><td>ARP Spoofing</td><td>DAI 搭配可信綁定資料，或使用適合情境的靜態 ARP</td></tr>
+      <tr><th scope="row">封包宣告不符合實際入口的來源 IP</th><td>IP Spoofing</td><td>路徑邊界的入口／出口來源位址過濾</td></tr>
+    </tbody></table></div><div class="trap"><p><strong>DAI 與 VPN</strong>　DAI 檢查 ARP 對應是否可信，可使用 DHCP Snooping 綁定。正確驗證的 TLS／VPN 可保護傳輸內容，ARP 快取需由鏈結層防護處理。</p></div><p class="source">第 2 天，第 3、5 頁。</p>
+  </div></section>
+  <section class="slide" id="wireless" data-topic="實體與鏈結"><div class="slide-content">
+    <p class="topic">實體與鏈結</p><h2>藍牙、RFID、NFC 的辨識線索</h2><p class="lead">看用途、供電和驗證方式，再看距離。</p>
+    <div class="grid"><article class="panel"><h3>Bluetooth</h3><p>2.4 GHz。BR／EDR 常用於音訊，BLE 常用於低功耗感測、穿戴裝置。BLE 位址隨機化可降低固定識別碼被追蹤的風險。</p></article><article class="panel"><h3>RFID</h3><p>由標籤、讀取器及後端構成。被動標籤由讀取器供能，主動標籤有電池。頻段與距離視技術而異。</p></article><article class="panel"><h3>NFC</h3><p>13.56 MHz，通常數公分，用於支付、票證與標籤。保護能力取決於應用協定、驗證與實作。</p></article></div>
+    <div class="trap"><p><strong>配對題</strong>　BlueJacking＝未請求訊息，BlueSnarfing＝竊取資料，BlueBugging＝未授權控制，KNOB＝金鑰協商遭降級。Just Works 缺乏配對時的中間人防護。</p></div><p class="source">第 2 天，第 4 頁。</p>
+  </div></section>
+  <section class="slide" id="ip" data-topic="IP 與傳輸"><div class="slide-content">
+    <p class="topic">IP 與傳輸</p><h2>IPv4、IPv6 與路徑辨識</h2><p class="lead">位址格式、鄰居解析和加密部署分開看。</p>
+    <div class="grid"><article class="panel"><h3>IPv4</h3><p>32 bits，點分十進位。有廣播，同鏈路位址解析使用 ARP。</p><p>私有範圍 <code>10.0.0.0/8</code>、<code>172.16.0.0/12</code>、<code>192.168.0.0/16</code>。</p></article><article class="panel"><h3>IPv6</h3><p>128 bits，冒號分隔十六進位。使用多播等機制，NDP 使用 ICMPv6。IPsec 保護須部署並設定。</p></article><article class="panel"><h3>路由與參數</h3><p><code>0.0.0.0/0</code> 是 IPv4 預設路由。題目出現 <code>-sn</code> 是主機探索，<code>-Pn</code> 是略過主機探索。<code>-sV</code> 辨識服務版本，<code>-O</code> 辨識作業系統。</p></article></div>
+    <div class="trap"><p><strong>172 開頭</strong>　私有範圍從 <code>172.16.0.0</code> 到 <code>172.31.255.255</code>。判斷時記得第二個十進位欄位。</p></div><p class="source">第 2 天，第 5 頁。第 3 天，第 6 頁。</p>
+  </div></section>
+  <section class="slide" id="tcp" data-topic="IP 與傳輸"><div class="slide-content">
+    <p class="topic">IP 與傳輸</p><h2>TCP 的可靠串流與 UDP 的資料報</h2><p class="lead">題幹提到資料交付順序、訊息邊界或半開連線，先分辨 TCP 和 UDP。</p>
+    <div class="grid"><article class="panel"><h3>TCP</h3><p>連線導向、可靠且依序交付的位元組串流。確認、重送、流量控制、壅塞控制。標頭通常 20–60 bytes。</p></article><article class="panel"><h3>UDP</h3><p>非連線導向，保留資料報邊界。送達、排序與重送須視上層設計。標頭 8 bytes。</p></article></div>
+    <div class="flow" style="margin-top:12px"><div class="panel"><h3>SYN</h3><p>同步序號</p></div><span class="arrow" aria-hidden="true">→</span><div class="panel"><h3>SYN/ACK</h3><p>回應並確認</p></div><span class="arrow" aria-hidden="true">→</span><div class="panel"><h3>ACK</h3><p>完成三向交握</p></div></div>
+    <div class="trap"><p><strong>欄位易混</strong>　ACK 確認號碼指下一個預期位元組。FIN 正常結束一個方向，RST 重置或中止，Window 與接收端流量控制有關。可靠交付與機密性是不同要求。</p></div><p class="source">第 2 天，第 6 頁。</p>
+  </div></section>
+  <section class="slide" id="ports" data-topic="IP 與傳輸"><div class="slide-content">
+    <p class="topic">IP 與傳輸</p><h2>常用埠與容易看錯的協定</h2><p class="lead">看到服務名稱，連同傳輸協定、方向和使用模式一起想。</p>
+    <div class="table-wrap" tabindex="0"><table aria-label="常用服務埠"><thead><tr><th scope="col">服務</th><th scope="col">常用埠</th></tr></thead><tbody>
+      <tr><th scope="row">FTP、SSH、Telnet</th><td>FTP TCP 21 控制、主動資料常見 TCP 20。SSH TCP 22，Telnet TCP 23</td></tr>
+      <tr><th scope="row">SMTP、POP3、IMAP</th><td>SMTP TCP 25／587／465（依用途）。POP3 TCP 110／995，IMAP TCP 143／993</td></tr>
+      <tr><th scope="row">DNS、DHCPv4、NTP</th><td>DNS TCP／UDP 53。DHCPv4 伺服器 UDP 67、用戶端 UDP 68。NTP UDP 123</td></tr>
+      <tr><th scope="row">HTTP(S)、SNMP</th><td>傳統 HTTP(S) 常見 TCP 80／443。SNMP 查詢／通知常見 UDP 161／162</td></tr>
+      <tr><th scope="row">Windows 網路服務</th><td>RPC Endpoint Mapper TCP 135。NetBIOS UDP 137／138、TCP 139。SMB TCP 445，RDP 常見 3389</td></tr>
+    </tbody></table></div><div class="trap"><p><strong>埠號題</strong>　一般 DNS 也會用 TCP 53。Port 37 是 Time Protocol。熟知埠 <code>0–1023</code>，註冊埠 <code>1024–49151</code>，動態／私有埠 <code>49152–65535</code>。</p></div><p class="source">第 2 天，第 6 頁。第 3 天，第 10 頁。</p>
+  </div></section>
+  <section class="slide" id="ipsec" data-topic="加密與可用性"><div class="slide-content">
+    <p class="topic">加密與可用性</p><h2>IPsec 兩種模式保護哪裡</h2><p class="lead">比較時盯住原始 IP 標頭，以及是否另外加上外層 IP 標頭。</p>
+    <div class="grid"><article class="panel"><h3>Transport 傳輸模式</h3><p>保留原始 IP 標頭，主要保護上層內容。典型於主機對主機。</p><div class="packet" style="margin-top:10px"><b>原始 IP 標頭</b>　｜　受保護的上層內容</div></article><article class="panel"><h3>Tunnel 通道模式</h3><p>封裝整個原始 IP 封包。典型於站點對站點 VPN。</p><div class="packet" style="margin-top:10px"><b>外層 IP 標頭</b>　｜　受保護的原始封包</div></article></div>
+    <div class="trap"><p><strong>名詞配對</strong>　IKE 協商金鑰與安全關聯，SA 記錄安全參數，Anti-replay 避免已接收的舊封包遭重送利用。實際保護能力依協定與設定。</p></div><p class="source">第 2 天，第 5 頁。</p>
+  </div></section>
+  <section class="slide" id="tls" data-topic="加密與可用性"><div class="slide-content">
+    <p class="topic">加密與可用性</p><h2>TLS 的加密、驗證與 VPN 範圍</h2><p class="lead">一般 HTTPS 由用戶端驗證伺服器，mTLS 由雙方以憑證相互驗證。</p>
+    <div class="grid"><article class="panel"><h3>憑證檢查</h3><p>查信任鏈、有效期與主機名稱。TLS 1.3 是否具後量子保護，要看實際協商演算法。</p></article><article class="panel"><h3>SSL VPN Portal／Tunnel</h3><p>Portal 透過瀏覽器入口存取支援的 Web 應用。Tunnel 常搭配用戶端，範圍較廣。實際協定與埠依產品設定。</p></article><article class="panel"><h3>保護內容與身分</h3><p>加密保護機密性，完整性防止內容被竄改，憑證驗證降低對方被冒充的風險。</p></article></div>
+    <div class="trap"><p><strong>弱點配對</strong>　POODLE、RC4 對應舊協定或弱套件。CRIME 與 BREACH 分別涉及 TLS 與 HTTP 壓縮。Heartbleed 是實作漏洞，修補後評估私鑰及憑證是否需要更換。</p></div><p class="source">第 2 天，第 8 頁。</p>
+  </div></section>
+  <section class="slide" id="ddos" data-topic="加密與可用性"><div class="slide-content">
+    <p class="topic">加密與可用性</p><h2>DDoS 先判斷耗盡什麼</h2><p class="lead">切換觀察到的現象，看瓶頸和第一道防護如何改變。</p>
+    <div class="quick" aria-label="選擇 DDoS 現象"><button type="button" data-flood="bandwidth" aria-pressed="true">外線頻寬塞滿</button><button type="button" data-flood="syn" aria-pressed="false">大量半開連線</button><button type="button" data-flood="http" aria-pressed="false">HTTP 請求暴增</button><button type="button" data-flood="slow" aria-pressed="false">請求送得很慢</button></div>
+    <div class="grid" aria-live="polite"><article class="panel"><h3>資源瓶頸</h3><p id="flood-resource">接取線路頻寬</p></article><article class="panel"><h3>典型情境</h3><p id="flood-case">巨量 UDP／ICMP 流量</p></article><article class="panel"><h3>防護</h3><p id="flood-defense">上游過濾或流量清洗</p></article></div>
+    <div class="trap"><p><strong>反射與放大</strong>　反射看第三方把流量回給誰，放大看回應比請求大多少，兩者可同時出現。CDN 快取分散負載，Anycast 利用路由分流，清洗中心過濾惡意流量。</p></div><p class="source">第 2 天，第 7 頁。</p>
+  </div></section>
+  <section class="slide quiz" id="quick-network" data-topic="加密與可用性"><div class="slide-content">
+    <p class="topic">自測｜網路防護</p><h2>外線正常，TCP 交握卻塞住</h2><p class="lead">監控看到大量 SYN，許多連線停在交握尚未完成；應用程式的請求量沒有明顯上升。應先檢查哪種防護？</p>
+    <div class="quiz-options"><button type="button" data-feedback="先看半開連線。WAF 的 HTTP 規則通常處理交握之後的應用請求。">A　WAF 的 HTTP 路徑規則</button><button type="button" data-correct="true" data-feedback="正確。大量半開連線指向 SYN Flood。SYN Cookies 與 TCP 連線管理作用在相關狀態。">B　SYN Cookies 與連線狀態管理</button><button type="button" data-feedback="DAI 檢查同鏈路上的 ARP 對應。題目提供的是 TCP 交握狀態。">C　DAI 與 DHCP Snooping</button><button type="button" data-feedback="Port Security 限制交換器埠學習 MAC 的方式。這題的瓶頸是 TCP 連線狀態。">D　限制交換器埠可學習的 MAC 數量</button></div><p class="feedback" aria-live="polite">選一個選項看解析。</p>
+  </div></section>
+  <section class="slide" id="session" data-topic="應用與會話"><div class="slide-content">
+    <p class="topic">應用與會話</p><h2>會話控制與登入憑證分開想</h2><p class="lead">會議層的控制 Token 協調對話，Web Session Token 讓伺服器辨識已登入狀態。</p>
+    <div class="table-wrap" tabindex="0"><table aria-label="Session 保護對照"><thead><tr><th scope="col">風險</th><th scope="col">主要防護</th></tr></thead><tbody>
+      <tr><th scope="row">Session ID 被猜出</th><td>使用密碼學安全隨機值。登入或權限變更時更新 ID</td></tr>
+      <tr><th scope="row">Token 在傳輸中外洩</th><td>全程 HTTPS、正確憑證驗證、HSTS、Secure Cookie</td></tr>
+      <tr><th scope="row">腳本直接讀取 Cookie</th><td>HttpOnly 限制腳本讀取，仍須修補 XSS</td></tr>
+      <tr><th scope="row">跨站請求攜帶 Cookie</th><td>SameSite 限制攜帶條件，視情境加上其他 CSRF 防護</td></tr>
+      <tr><th scope="row">登出後 Token 被重用</th><td>由伺服器執行失效與逾時。關閉分頁不會自動使伺服器端狀態失效</td></tr>
+    </tbody></table></div><div class="trap"><p><strong>上三層常考</strong>　L5 同步點可在協定支援時恢復部分工作。L6 Base64 屬編碼。Token Binding 的概念是證明持有用戶端私鑰。HPKP 在講義中屬歷史機制。</p></div><p class="source">第 3 天，第 1–2 頁。</p>
+  </div></section>
+  <section class="slide" id="mail" data-topic="應用與會話"><div class="slide-content">
+    <p class="topic">應用與會話</p><h2>郵件服務與社交工程</h2><p class="lead">協定題先分寄送、同步與下載。訊息安全題先查寄件與請求來源。</p>
+    <div class="grid"><article class="panel"><h3>SMTP</h3><p>寄送與轉送，使用者提交郵件常見 587。</p></article><article class="panel"><h3>IMAP</h3><p>以伺服器信箱為中心，適合手機、電腦共同同步已讀與資料夾。</p></article><article class="panel"><h3>POP3</h3><p>下載郵件至本機，是否保留伺服器副本取決於設定。</p></article></div>
+    <div class="trap"><p><strong>催付款或重設密碼</strong>　從已知聯絡方式或自行開啟的官方入口查證。先問自己為何收到、是否應該收到、能否先略過附件和連結。</p></div><p class="source">第 3 天，第 1–2 頁。</p>
+  </div></section>
+  <section class="slide" id="owasp-a" data-topic="應用與會話"><div class="slide-content">
+    <p class="topic">應用與會話｜OWASP 2021</p><h2>前五項看哪個控制失靈</h2><p class="lead">同一個 Web 頁面可能有多種風險，以題目給的失敗線索為主。</p>
+    <div class="table-wrap" tabindex="0"><table aria-label="OWASP 2021 前五項"><thead><tr><th scope="col">分類</th><th scope="col">線索</th><th scope="col">防護</th></tr></thead><tbody><tr><th scope="row">A01 存取控制失效</th><td>可讀別人的資料、一般人可操作管理功能</td><td>伺服器端逐筆授權、最小權限</td></tr><tr><th scope="row">A02 密碼學失效</th><td>敏感資料明文、弱密碼學、硬編碼金鑰</td><td>適當 TLS、金鑰管理、加鹽密碼雜湊</td></tr><tr><th scope="row">A03 注入</th><td>輸入成為 SQL、系統命令或腳本，包括 XSS</td><td>參數化查詢、安全 API、依輸出情境編碼</td></tr><tr><th scope="row">A04 不安全的設計</th><td>業務流程缺少應有安全限制</td><td>威脅建模、濫用情境測試、補上業務規則</td></tr><tr><th scope="row">A05 安全設定錯誤</th><td>預設帳密、目錄清單、詳細錯誤訊息</td><td>安全設定基準、停用非必要功能</td></tr></tbody></table></div>
+    <div class="trap"><p><strong>常見混淆</strong>　合法格式的學號，仍需檢查登入者能否讀取該筆資料。流程缺少安全規則看 A04，開啟危險設定看 A05。MD5 屬雜湊，密碼儲存應採適當的加鹽密碼雜湊方案。</p></div><p class="source">第 3 天，第 3 頁。</p>
+  </div></section>
+  <section class="slide" id="owasp-b" data-topic="應用與會話"><div class="slide-content">
+    <p class="topic">應用與會話｜OWASP 2021</p><h2>後五項看版本、身分與行為證據</h2><p class="lead">有已知漏洞的舊版本，與更新來源或建置流程遭竄改，是不同的弱點。</p>
+    <div class="table-wrap" tabindex="0"><table aria-label="OWASP 2021 後五項"><thead><tr><th scope="col">分類</th><th scope="col">線索</th><th scope="col">防護</th></tr></thead><tbody><tr><th scope="row">A06 過舊與易受攻擊元件</th><td>版本含已知弱點</td><td>元件盤點、版本追蹤、修補</td></tr><tr><th scope="row">A07 識別與驗證失效</th><td>登入猜測、憑證填充、Session 逾時不當</td><td>MFA、登入限速、Session 管理</td></tr><tr><th scope="row">A08 軟體與資料完整性失效</th><td>更新來源不可信、建置被竄改</td><td>驗證來源及完整性、保護建置</td></tr><tr><th scope="row">A09 安全日誌與監控失效</th><td>關鍵行為未記錄，或有紀錄卻無偵測與回應</td><td>集中日誌、告警、調查</td></tr><tr><th scope="row">A10 伺服器端請求偽造</th><td>伺服器依外來 URL 存取非預期位置</td><td>限制目的地、協定和對外連線，檢查解析與轉址</td></tr></tbody></table></div>
+    <div class="trap"><p><strong>工具題</strong>　ZAP 用於弱點檢測及報告。WAF 在 HTTP 流量路徑套用規則。依受影響位置與證據判讀掃描結果，修補後再複測。</p></div><p class="source">第 3 天，第 4 頁。</p>
+  </div></section>
+  <section class="slide quiz" id="quick-web" data-topic="應用與會話"><div class="slide-content">
+    <p class="topic">自測｜應用安全</p><h2>登入正常，卻看得到別人的資料</h2><p class="lead">每名學生都有自己的帳號。伺服器已檢查學號格式，但只要查詢另一名學生的合法學號，就會回傳對方的成績。應優先修正什麼？</p>
+    <div class="quiz-options"><button type="button" data-feedback="MFA 加強身分驗證。題目已確認學生以自己的身分登入，缺少的是資料授權。">A　加強多因素驗證</button><button type="button" data-feedback="格式檢查可排除部分不合法輸入。題目的識別碼本身合法，仍需要檢查資料權限。">B　只把學號格式檢查做得更嚴格</button><button type="button" data-correct="true" data-feedback="正確。伺服器必須依登入身分，逐筆檢查資料是否允許該使用者讀取。對應 OWASP 2021 A01。">C　在伺服器端逐筆檢查讀取權限</button><button type="button" data-feedback="TLS 保護傳輸。伺服器仍需在應用層判斷已登入者可讀哪些資料。">D　提高 TLS 最低允許版本</button></div><p class="feedback" aria-live="polite">選一個選項看解析。</p>
+  </div></section>
+  <section class="slide" id="zones" data-topic="安全部署"><div class="slide-content">
+    <p class="topic">安全部署</p><h2>沿著資料流找防火牆規則</h2><p class="lead">假設對外網站須連內部資料庫。只開放核准的來源、目的地與服務。</p>
+    <figure class="figure"><div class="flow"><div class="panel"><h3>外部區</h3><p>使用者流量</p></div><span class="arrow" aria-hidden="true">→</span><div class="panel"><h3>DMZ</h3><p>對外網站</p></div><span class="arrow" aria-hidden="true">→</span><div class="panel"><h3>內部區</h3><p>指定資料庫</p></div></div><figcaption>外部防火牆控制網際網路到 DMZ 的 HTTPS。內部防火牆依業務需求控制 DMZ 網站到內部資料庫。</figcaption></figure>
+    <div class="grid" style="margin-top:12px"><article class="panel"><h3>區域分工</h3><p>管理區放管理、認證及監控。紀錄備份區僅允許必要收集與備份連線。實體隔離區仍管理人員與媒體。</p></article><article class="panel"><h3>設備分工</h3><p>負載平衡器做分流、健康檢查及故障轉移，本身也要備援。核心交換器匯聚並可路由，存取交換器連接端點。</p></article></div><p class="source">第 3 天，第 5–6 頁。</p>
+  </div></section>
+  <section class="slide" id="vlan" data-topic="安全部署"><div class="slide-content">
+    <p class="topic">安全部署</p><h2>VLAN、路由與 ACL 問不同問題</h2><p class="lead">有路可走之後，再確認那條路上的控制點是否允許通過。</p>
+    <div class="grid cols-4"><article class="panel"><h3>IP／子網路</h3><p>主機屬於哪個網段？</p></article><article class="panel"><h3>VLAN</h3><p>哪些設備共享 L2 廣播域？</p></article><article class="panel"><h3>路由</h3><p>下一跳與實際轉送路徑在哪？</p></article><article class="panel"><h3>ACL／防火牆</h3><p>誰可用何種服務連到哪個目的地？</p></article></div>
+    <div class="trap"><p><strong>跨 VLAN 還能互通</strong>　若核心交換器直接做 L3 轉送，應檢查核心或該實際路徑的策略。按來源、目的地、協定、埠、方向、動作及順序核對規則。</p></div><p class="source">第 3 天，第 6 頁。</p>
+  </div></section>
+  <section class="slide" id="cidr" data-topic="安全部署"><div class="slide-content">
+    <p class="topic">安全部署</p><h2>/26 用每段 64 個位址定位</h2><p class="lead">遮罩 <code>255.255.255.192</code>。一般情況以區段首址為網路位址、尾址為廣播，中間 62 個為主機位址。</p>
+    <div class="table-wrap" tabindex="0"><table aria-label="192.168.222.0/24 的四個 /26 區段"><thead><tr><th scope="col">網段</th><th scope="col">可用主機</th><th scope="col">廣播</th></tr></thead><tbody><tr><th scope="row"><code>192.168.222.0/26</code></th><td>.1–.62</td><td>.63</td></tr><tr><th scope="row"><code>192.168.222.64/26</code></th><td>.65–.126</td><td>.127</td></tr><tr><th scope="row"><code>192.168.222.128/26</code></th><td>.129–.190</td><td>.191</td></tr><tr><th scope="row"><code>192.168.222.192/26</code></th><td>.193–.254</td><td>.255</td></tr></tbody></table></div>
+    <details class="panel" style="margin-top:10px"><summary>練習：192.168.222.155/26 的網段與廣播？</summary><p>落在 .128–.191 區段。網段是 <code>192.168.222.128/26</code>，廣播是 <code>192.168.222.191</code>。</p></details><p class="source">第 3 天，第 6 頁，依講義例題延伸。</p>
+  </div></section>
+  <section class="slide" id="pdca" data-topic="營運與判讀"><div class="slide-content">
+    <p class="topic">營運與判讀</p><h2>用工作動詞判斷 PDCA</h2><p class="lead">拿同一條「額外開放的管理埠」當例子，找出發現與改善各自在哪一階段。</p>
+    <div class="grid cols-4"><article class="panel"><h3>Plan 規劃</h3><p>盤點現況、規劃網段與管理規則，訂檢核項目。</p></article><article class="panel"><h3>Do 執行</h3><p>套用核准規則，測試連線並記錄變更。</p></article><article class="panel"><h3>Check 檢查</h3><p>比對規劃與實際，發現額外開放的管理埠，保留差異證據。</p></article><article class="panel warm"><h3>Act 改善</h3><p>移除規則、查根因、修改變更程序並驗證。</p></article></div>
+    <div class="trap"><p><strong>文件題</strong>　實體圖看設備與線路，邏輯圖看網段、區域及路由，資料流圖看資料通過哪些控制點。LanTopoLog 可透過 SNMP 蒐集設備資料，協助比對拓樸。</p></div><p class="source">第 3 天，第 7、10 頁。</p>
+  </div></section>
+  <section class="slide" id="cve" data-topic="營運與判讀"><div class="slide-content">
+    <p class="topic">營運與判讀</p><h2>CVE 找漏洞，CVSS 看嚴重度</h2><p class="lead">實際優先順序還要核對產品與版本、網路曝險、已知利用與業務影響。</p>
+    <div class="grid"><article class="panel"><h3>CVE</h3><p>用編號指認特定漏洞。比對產品、版本、元件與設定後，才能確定是否受影響。</p></article><article class="panel"><h3>CVSS v3.1</h3><p>0.0 無、0.1–3.9 低、4.0–6.9 中、7.0–8.9 高、9.0–10.0 嚴重。</p></article><article class="panel"><h3>MSRC 與處置</h3><p>Microsoft 產品安全公告可用來核對受影響版本與修補。之後測試、部署、重新驗證並留存證據。</p></article></div>
+    <div class="trap"><p><strong>排序陷阱</strong>　8.0 分且對外、已有利用跡象的系統，可能比隔離環境的 9.8 分項目更緊急。0.0 是該版分級的「無」嚴重度。</p></div><p class="source">第 3 天，第 8 頁。</p>
+  </div></section>
+  <section class="slide" id="logs" data-topic="營運與判讀"><div class="slide-content">
+    <p class="topic">營運與判讀</p><h2>把事件串成可查證的時序</h2><p class="lead">大量 4625、異常來源的 4624、接著 4732。比對時間、帳號、來源、群組與操作者。</p>
+    <div class="grid"><article class="panel"><h3>Windows 登入與權限</h3><p><code>4624</code>／<code>4625</code> 成功／失敗。<code>4728</code>／<code>4732</code>／<code>4756</code> 加入安全性全域／本機／通用群組。<code>4740</code> 帳號鎖定。</p><p>Logon Type 2 本機、3 網路、5 服務、10 遠端互動。</p></article><article class="panel"><h3>稽核事件</h3><p><code>1102</code> 安全性稽核日誌被清除，<code>4719</code> 稽核原則變更，<code>4663</code> 物件存取權被實際使用。</p></article><article class="panel"><h3>防火牆日誌</h3><p>先讀 <code>#Fields</code> 和時區，再看來源、目的、協定、埠、方向與動作。把 <code>DROP</code>／<code>ALLOW</code> 與其他控制點、應用程式日誌交叉比對。</p></article></div>
+    <div class="trap"><p><strong>證據範圍</strong>　防火牆記錄 ALLOW，只能證明該控制點通過。登入成功也需結合來源與帳號用途，判斷是否屬於預期活動。</p></div><p class="source">第 3 天，第 9–10 頁。</p>
+  </div></section>
+  <section class="slide quiz" id="quick-deploy" data-topic="營運與判讀"><div class="slide-content">
+    <p class="topic">自測｜部署與維運</p><h2>規則已加在外部防火牆，內部還是互通</h2><p class="lead">使用者與管理設備分屬兩個 VLAN。路徑追查顯示兩區流量只經核心交換器轉送。優先檢查哪裡？</p>
+    <div class="quiz-options"><button type="button" data-feedback="外部防火牆可能根本看不到這條內部路徑。先檢查行經的控制點。">A　只檢查外部防火牆規則順序</button><button type="button" data-feedback="VLAN ID 可區別 L2 廣播域。核心仍可把流量在 VLAN 間路由。">B　重新分配 VLAN ID</button><button type="button" data-feedback="只調整外部服務入口，無法確認內部的 VLAN 間轉送受到控制。">C　調整對外網站的負載平衡器</button><button type="button" data-correct="true" data-feedback="正確。先確認核心交換器 VLAN 間的 L3 轉送，並檢查該路徑上的 ACL 或防火牆政策。">D　檢查核心交換器的轉送路徑與 ACL</button></div><p class="feedback" aria-live="polite">選一個選項看解析。</p>
+  </div></section>
+  <section class="slide" id="finish" data-topic="考前練習"><div class="slide-content">
+    <p class="topic">考前練習</p><h2>用三個問題檢查你的答案</h2><p class="lead">讀完題幹後，先用一句話說明判斷，再看選項。</p>
+    <div class="grid"><article class="panel"><h3>影響哪個對象？</h3><p>線路、MAC 表、ARP 快取、TCP 半開連線、Token，還是應用授權？</p></article><article class="panel"><h3>防護放在哪？</h3><p>交換器、上游、核心路由路徑、伺服器驗證或實際應用程式？</p></article><article class="panel"><h3>證據能證明什麼？</h3><p>某處允許通過、登入成功、群組異動，以及應用程式回應，各自要找不同證據。</p></article></div>
+    <p><a href="mock-exam.html">開啟情境模擬考</a></p><p class="source">來源：〈網路架構與部署安全〉第 2 天（8 頁）與第 3 天（10 頁）考前重點講義。OWASP 題目採 2021 版，CVSS 題目採 v3.1。</p>
+  </div></section>
+</main>
+<footer class="bottom" aria-label="翻頁">
+  <progress id="progress" class="progress" aria-label="簡報進度" value="1" max="1"></progress><span class="bottom__topic" id="topic-current">開始</span>
+  <div class="bottom__actions"><button type="button" id="prev" aria-label="上一張投影片">← 上一頁</button><span class="counter" id="counter" aria-live="polite"></span><button type="button" id="next" aria-label="下一張投影片">下一頁 →</button></div>
+</footer>
+<dialog id="toc-dialog" aria-labelledby="toc-title"><div class="dialog-head"><h2 id="toc-title">投影片目錄</h2><form method="dialog"><button type="submit">關閉</button></form></div><ol class="toc" id="toc-list"></ol></dialog>
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const deck = document.querySelector('#deck');
+  const prev = document.querySelector('#prev');
+  const next = document.querySelector('#next');
+  const dialog = document.querySelector('#toc-dialog');
+  const progress = document.querySelector('#progress');
+  const fullscreen = document.querySelector('#fullscreen');
+  document.body.classList.add('enhanced');
+  let current = 0;
+  const menu = slides.map((slide, index) => {
+    const item = document.createElement('li');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = `${index + 1}. ${slide.querySelector('h1,h2').innerText.replace(/\n/g, '')}`;
+    button.addEventListener('click', () => { dialog.close(); show(index, true, true); });
+    item.append(button);
+    document.querySelector('#toc-list').append(item);
+    return button;
+  });
+  function show(index, updateHash = true, focus = false) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((slide, i) => {
+      slide.hidden = i !== current;
+      if (i === current) menu[i].setAttribute('aria-current', 'page');
+      else menu[i].removeAttribute('aria-current');
+    });
+    const slide = slides[current];
+    deck.scrollTop = 0;
+    if (focus) {
+      const heading = slide.querySelector('h1,h2');
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+    }
+    prev.disabled = current === 0;
+    next.disabled = current === slides.length - 1;
+    document.querySelector('#counter').textContent = `${current + 1}／${slides.length}`;
+    document.querySelector('#topic-current').textContent = slide.dataset.topic;
+    progress.max = slides.length;
+    progress.value = current + 1;
+    if (updateHash && location.hash !== `#${slide.id}`) location.hash = slide.id;
+  }
+  function openHash() {
+    const index = slides.findIndex(slide => `#${slide.id}` === location.hash);
+    show(index < 0 ? 0 : index, false);
+  }
+  function step(offset) { show(current + offset); }
+  window.addEventListener('hashchange', () => {
+    if (`#${slides[current].id}` !== location.hash) openHash();
+  });
+  prev.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  document.querySelectorAll('[data-go]').forEach(button => button.addEventListener('click', () => show(slides.findIndex(slide => slide.id === button.dataset.go), true, true)));
+  document.querySelector('#toc-open').addEventListener('click', () => {
+    dialog.showModal();
+    menu[current].focus();
+  });
+  if (!document.fullscreenEnabled) fullscreen.hidden = true;
+  fullscreen.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      fullscreen.textContent = '全螢幕無法啟用';
+    }
+  });
+  document.addEventListener('fullscreenchange', () => { fullscreen.textContent = document.fullscreenElement ? '離開全螢幕' : '全螢幕'; });
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || dialog.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || window.getSelection()?.toString()) return;
+    if (event.target.closest('input, textarea, select, summary, [contenteditable], .table-wrap')) return;
+    const keys = {ArrowRight:current + 1, PageDown:current + 1, ArrowLeft:current - 1, PageUp:current - 1, Home:0, End:slides.length - 1};
+    if (!Object.hasOwn(keys, event.key)) return;
+    event.preventDefault();
+    show(keys[event.key], true, true);
+  });
+  const hop = {
+    local: {target:'192.168.10.42', mac:'查同網段目的主機的 MAC', gateway:false},
+    remote: {target:'192.168.20.42', mac:'查這一跳的預設閘道器 MAC', gateway:true}
+  };
+  const flood = {
+    bandwidth:['接取線路頻寬','巨量 UDP／ICMP 流量','上游過濾或流量清洗'],
+    syn:['TCP 半開連線相關資源','大量 SYN，三向交握未完成','SYN Cookies、連線管理與限速'],
+    http:['應用程式的請求處理能力','大量 HTTP 請求','WAF、請求限速、行為分析'],
+    slow:['長時間占用的連線','HTTP 請求遲遲未完成','逾時、最低傳輸速率與連線限制']
+  };
+  document.querySelectorAll('[data-hop]').forEach(button => button.addEventListener('click', () => {
+    const {target, mac, gateway} = hop[button.dataset.hop];
+    document.querySelectorAll('[data-hop]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    document.querySelector('#hop-gateway').hidden = !gateway;
+    document.querySelector('#hop-arrow').hidden = !gateway;
+    document.querySelector('#hop-destination code').textContent = target;
+    document.querySelector('#hop-mac').textContent = mac;
+    document.querySelector('#hop-ip').textContent = target;
+  }));
+  document.querySelectorAll('[data-flood]').forEach(button => button.addEventListener('click', () => {
+    const [resource,scenario,defense] = flood[button.dataset.flood];
+    document.querySelectorAll('[data-flood]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    document.querySelector('#flood-resource').textContent = resource;
+    document.querySelector('#flood-case').textContent = scenario;
+    document.querySelector('#flood-defense').textContent = defense;
+  }));
+  document.querySelectorAll('.quiz').forEach(quiz => {
+    const options = [...quiz.querySelectorAll('[data-feedback]')];
+    options.forEach(button => button.addEventListener('click', () => {
+      options.forEach(option => {
+        delete option.dataset.state;
+        option.setAttribute('aria-pressed', String(option === button));
+      });
+      const feedback = quiz.querySelector('.feedback');
+      const state = button.dataset.correct ? 'right' : 'wrong';
+      button.dataset.state = state;
+      feedback.dataset.state = state;
+      feedback.textContent = button.dataset.feedback;
+    }));
+  });
+  openHash();
+</script>
+</body>
+</html>

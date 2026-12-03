@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>網路架構與部署安全｜情境模擬考</title>
+<style>
+  :root{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;color:#152337;background:#eef2f7;line-height:1.55;--accent:#095968;--rule:#cbd5df}*{box-sizing:border-box}body{margin:0}a{color:var(--accent);text-underline-offset:.22em}button,input{font:inherit}:focus-visible{outline:2px solid #aa5623;outline-offset:4px}.top{background:#112336;color:#edf8fc;padding:12px max(16px,calc((100% - 920px)/2));display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}.top a{color:#a8e4ee}.top button{background:#e6f9fc;color:#123043;padding:.35em .7em;border:0;border-radius:6px;cursor:pointer}.paper{max-width:920px;margin:auto;background:white;padding:clamp(16px,5vw,56px)}.kicker{margin:0;color:var(--accent);font-size:.85rem;font-weight:800;letter-spacing:.07em}h1{font-size:clamp(2rem,5.4vw,3.5rem);line-height:1.08;letter-spacing:-.045em;margin:.16em 0 .3em}h2{font-size:1.65rem;line-height:1.2;color:#14334c;margin:1.6em 0 .45em}h3{font-size:1.23rem;margin:1.4em 0 .4em}p{margin:.5em 0}.lead,.meta{color:#47566b}.instructions{background:#edf6f7;border-left:4px solid #2d7783;padding:10px 14px;border-radius:0 8px 8px 0;margin:1.1em 0}.instructions p{margin:0}.questions{padding:0;list-style:none;margin:12px 0}.questions>li{border-bottom:1px solid var(--rule);padding:14px 0;break-inside:avoid}.questions fieldset{border:0;padding:0;margin:0;min-width:0}.questions legend{font-weight:760;padding:0;margin:0 0 7px;width:100%;overflow-wrap:anywhere}.number{color:var(--accent);font-variant-numeric:tabular-nums}.options{display:grid;grid-template-columns:1fr 1fr;gap:3px 12px}.options label{display:flex;gap:7px;align-items:baseline;padding:3px 6px;border:1px solid transparent;border-radius:6px;cursor:pointer}.options label:has(input:checked){background:#e9f4f6;border-color:#a2c5ce}.options label:hover{border-color:#a2c5ce}.options b{min-width:1.02em;color:#254b5d}.options input{margin:0;flex:none;accent-color:#126b78}.options span{overflow-wrap:anywhere}code{font-family:Consolas,monospace;white-space:normal;color:#163f58}.answers{margin-top:2em;border-top:4px solid #2d7783;scroll-margin-top:12px}.back{margin-top:1.5em}.source{margin-top:1.4em;border-top:1px solid var(--rule);padding-top:.7em;color:#41536a;font-size:.88rem}
+  [hidden]{display:none!important}.exam-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 0;padding:13px 16px;background:#edf6f7;border:1px solid #bfd8dd;border-radius:8px}.exam-actions button{border:0;border-radius:6px;padding:.55em 1.2em;background:#095968;color:white;font-weight:780;cursor:pointer}.exam-actions button:disabled{background:#567179;cursor:default}.options input:disabled,.options label:has(input:disabled){cursor:default}.result-card{padding:14px 18px;background:#edf6f7;border-left:4px solid #2d7783;border-radius:0 8px 8px 0;break-inside:avoid}.score{color:#095968;font-size:clamp(1.9rem,5vw,2.9rem);font-weight:800;line-height:1.2;margin:0}.result-card .meta{margin:.35em 0 0}.review{padding:0;list-style:none}.review li{margin:0 0 12px;padding:12px 14px;border:1px solid var(--rule);border-radius:8px;break-inside:avoid}.review h4{margin:0 0 7px;font-size:1.03rem}.review .correct{color:#095968}.review small{display:block;color:#4c5c71}.review p:last-child{margin-bottom:0}
+  .retry-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.retry-actions button{border:1px solid #095968;border-radius:6px;padding:.45em .85em;background:white;color:#095968;font-weight:750;cursor:pointer}.retry-actions #retry-missed:not(:disabled){background:#095968;color:white}.retry-actions button:disabled{color:#52606d;border-color:#becad4;cursor:default}.round-scope{font-weight:750;color:var(--accent);scroll-margin-top:12px}
+  @media(max-width:620px){.options{grid-template-columns:1fr}.top{font-size:.87rem}}
+  @page{size:A4;margin:14mm 15mm}
+  @media print{html,body{background:white}.top,.back{display:none!important}.paper{max-width:none;margin:0;padding:0;color:#111;font-size:10.5pt;line-height:1.38}h1{font-size:24pt}h2{font-size:16pt}h3{font-size:13pt}h2,h3{break-after:avoid}.instructions{padding:5px 9px}.questions>li{padding:8px 0}.options{grid-template-columns:1fr 1fr;gap:1px 8px}.options label,.options label:has(input:checked){padding:2px 0;border:0;background:white}.options input{appearance:none;border:1px solid #555;background:white!important;width:8pt;height:8pt;box-shadow:none}.options input[type=radio]{border-radius:50%}.answers{break-before:page;margin-top:0;border-top:0}.source{color:#333}code,.number,h2,.kicker{color:#111}}
+  @media print{.exam-actions,.retry-actions{display:none!important}.options input:checked{box-shadow:inset 0 0 0 3px #555}.result-card,.review li{background:white}.score{color:#111}}
+</style>
+</head>
+<body>
+<header class="top"><a href="index.html">← 互動簡報</a><div><a href="#results" id="results-link" hidden>成績與錯題</a> <button type="button" id="print">列印試卷</button></div></header>
+<main class="paper" id="top">
+  <header><p class="kicker">第 2 天與第 3 天｜考前練習</p><h1>網路架構與部署安全<br>情境模擬考</h1><p class="lead" id="exam-overview">32 題｜建議作答時間 50 分鐘｜滿分 100 分</p></header>
+  <div class="instructions"><p><strong>作答方式</strong>　單選每題 2 分，複選每題 5 分。複選須選中所有正確選項，且沒有多選，才得 5 分。未作答以 0 分計。完成後按「交卷並計分」，到試卷末尾查看成績與錯題解析。</p></div>
+  <noscript><p class="meta">請啟用 JavaScript 使用交卷與自動計分功能。</p></noscript>
+
+  <form id="exam" autocomplete="off">
+  <p class="round-scope" id="round-scope" tabindex="-1" hidden></p>
+  <section aria-labelledby="single-title">
+  <h2 id="single-title">第一部分｜情境單選題</h2>
+  <ol class="questions">
+    <li id="q1"><fieldset><legend><span class="number">01.</span> 工廠要在兩棟建築間建置高速骨幹，距離約 280 公尺，沿線有大型馬達。若優先考量傳輸距離和抗電磁干擾，應選哪種媒介？</legend><div class="options">
+      <label><input type="radio" name="q1" value="A"><b>A</b><span>Cat8 銅纜沿線直接連接</span></label><label><input type="radio" name="q1" value="B"><b>B</b><span>依距離選配規格的光纖</span></label><label><input type="radio" name="q1" value="C"><b>C</b><span>一般 Cat5e UTP 直接連接</span></label><label><input type="radio" name="q1" value="D"><b>D</b><span>Cat6A 銅纜沿線直接連接</span></label>
+    </div></fieldset></li>
+    <li id="q2"><fieldset><legend><span class="number">02.</span> 無線終端 A 與 C 彼此偵聽不到，卻都能傳給基地台 B。兩台終端同時傳送時，B 經常接收失敗。哪個判斷最適合？</legend><div class="options">
+      <label><input type="radio" name="q2" value="A"><b>A</b><span>啟用 Wi-Fi 的 CSMA/CD 來偵測碰撞</span></label><label><input type="radio" name="q2" value="B"><b>B</b><span>這是交換器 MAC 表溢位，應啟用 Port Security</span></label><label><input type="radio" name="q2" value="C"><b>C</b><span>提高 CRC 強度就能避免兩台同時送出</span></label><label><input type="radio" name="q2" value="D"><b>D</b><span>這是隱藏節點情境，可評估使用 RTS／CTS</span></label>
+    </div></fieldset></li>
+    <li id="q3"><fieldset><legend><span class="number">03.</span> 接入交換器突然從單一員工埠學到大量來源 MAC，未知單播泛洪增加。哪項控制最直接？</legend><div class="options">
+      <label><input type="radio" name="q3" value="A"><b>A</b><span>Port Security，限制該埠可學習的 MAC 數量</span></label><label><input type="radio" name="q3" value="B"><b>B</b><span>DAI，只檢查 ARP 對應</span></label><label><input type="radio" name="q3" value="C"><b>C</b><span>防火牆的來源 IP 過濾</span></label><label><input type="radio" name="q3" value="D"><b>D</b><span>啟用 mTLS 驗證內部網站</span></label>
+    </div></fieldset></li>
+    <li id="q4"><fieldset><legend><span class="number">04.</span> 多台主機的網路流量被導向非預期設備。調查發現，主機快取把預設閘道器的 IPv4 位址對應到錯誤 MAC，交換器也已有可信的 DHCP 綁定。哪一項最直接？</legend><div class="options">
+      <label><input type="radio" name="q4" value="A"><b>A</b><span>以 WAF 限制 HTTP 請求數</span></label><label><input type="radio" name="q4" value="B"><b>B</b><span>使用 Port Security 限制每埠 MAC 數量</span></label><label><input type="radio" name="q4" value="C"><b>C</b><span>使用 DAI 依綁定檢查 ARP 對應</span></label><label><input type="radio" name="q4" value="D"><b>D</b><span>啟用 IPsec Anti-replay</span></label>
+    </div></fieldset></li>
+    <li id="q5"><fieldset><legend><span class="number">05.</span> 筆電開啟另一個子網路的網站。抓包看到 IP 封包的目的 IP 是網站，但同一筆傳送的 Frame 目的 MAC 是預設閘道器。哪個解釋最合適？</legend><div class="options">
+      <label><input type="radio" name="q5" value="A"><b>A</b><span>Frame 的目的 MAC 應一律填網站的 MAC</span></label><label><input type="radio" name="q5" value="B"><b>B</b><span>目的 IP 指向網站，這一跳的 Frame 送給閘道器</span></label><label><input type="radio" name="q5" value="C"><b>C</b><span>跨網段時，筆電應把目的 IP 改成閘道器</span></label><label><input type="radio" name="q5" value="D"><b>D</b><span>這一定是 ARP 快取污染的證據</span></label>
+    </div></fieldset></li>
+    <li id="q6"><fieldset><legend><span class="number">06.</span> ISP 從某個客戶線路收到封包，封包來源 IP 卻宣告為另一客戶專用的網段。若要在入口直接減少這類流量，優先用什麼？</legend><div class="options">
+      <label><input type="radio" name="q6" value="A"><b>A</b><span>按該介面合法來源網段執行來源位址過濾</span></label><label><input type="radio" name="q6" value="B"><b>B</b><span>用 CRC 驗證封包的來源身分</span></label><label><input type="radio" name="q6" value="C"><b>C</b><span>啟用 Port Security 驗證每個來源 IP</span></label><label><input type="radio" name="q6" value="D"><b>D</b><span>在網站要求用戶端憑證</span></label>
+    </div></fieldset></li>
+    <li id="q7"><fieldset><legend><span class="number">07.</span> 管理員把一個 VLAN 改成純 IPv6。下列哪個說法適合寫進部署說明？</legend><div class="options">
+      <label><input type="radio" name="q7" value="A"><b>A</b><span>IPv6 使用 IPv4 式廣播與 ARP 找鄰居</span></label><label><input type="radio" name="q7" value="B"><b>B</b><span>IPv6 位址是 32 bits，IPsec 由 DNS 啟用</span></label><label><input type="radio" name="q7" value="C"><b>C</b><span>切換後，所有 IPv6 封包由 IPsec 自動加密</span></label><label><input type="radio" name="q7" value="D"><b>D</b><span>IPv6 使用 ICMPv6 的 NDP，IPsec 保護須另外部署及設定</span></label>
+    </div></fieldset></li>
+    <li id="q8"><fieldset><legend><span class="number">08.</span> 通訊程式用 TCP 連續寫入兩筆記錄，接收端一次就讀到兩筆合併的位元組。為何可能發生？</legend><div class="options">
+      <label><input type="radio" name="q8" value="A"><b>A</b><span>TCP 的一次讀取一定對應一次傳送，這代表必然有重送錯誤</span></label><label><input type="radio" name="q8" value="B"><b>B</b><span>TCP 把資料報合併，UDP 才提供可靠串流</span></label><label><input type="radio" name="q8" value="C"><b>C</b><span>TCP 是位元組串流，應用程式要自行界定記錄邊界</span></label><label><input type="radio" name="q8" value="D"><b>D</b><span>連線缺少 TLS，因此兩筆訊息才被合併</span></label>
+    </div></fieldset></li>
+    <li id="q9"><fieldset><legend><span class="number">09.</span> 外線仍有餘裕，監控看到伺服器出現大量 SYN，回應後則很少收到完成交握的 ACK。哪個防護最符合瓶頸？</legend><div class="options">
+      <label><input type="radio" name="q9" value="A"><b>A</b><span>用 DAI 檢查 ARP 映射</span></label><label><input type="radio" name="q9" value="B"><b>B</b><span>由 CDN 快取頁面以降低應用負載</span></label><label><input type="radio" name="q9" value="C"><b>C</b><span>採用 SYN Cookies 並檢查連線狀態管理</span></label><label><input type="radio" name="q9" value="D"><b>D</b><span>調整登入 Session 的 Cookie 屬性</span></label>
+    </div></fieldset></li>
+    <li id="q10"><fieldset><legend><span class="number">10.</span> 資料中心接取線路已被大量 UDP 流量占滿。多個對外服務同時超時，但後端伺服器 CPU 正常。優先處置是什麼？</legend><div class="options">
+      <label><input type="radio" name="q10" value="A"><b>A</b><span>請上游營運商過濾或導入流量清洗</span></label><label><input type="radio" name="q10" value="B"><b>B</b><span>只在機房內部加上 HTTP 路徑規則</span></label><label><input type="radio" name="q10" value="C"><b>C</b><span>只增加後端 CPU 容量</span></label><label><input type="radio" name="q10" value="D"><b>D</b><span>延長伺服器連線逾時</span></label>
+    </div></fieldset></li>
+    <li id="q11"><fieldset><legend><span class="number">11.</span> Web 入口的長時間連線暴增。每條連線傳輸速率很低，HTTP 請求遲遲未完成。哪項防護最貼近題意？</legend><div class="options">
+      <label><input type="radio" name="q11" value="A"><b>A</b><span>設定 SYN Cookies 作為唯一處置</span></label><label><input type="radio" name="q11" value="B"><b>B</b><span>設定請求逾時、最低傳輸速率及適當的連線限制</span></label><label><input type="radio" name="q11" value="C"><b>C</b><span>延長連線逾時，讓請求有更多時間完成</span></label><label><input type="radio" name="q11" value="D"><b>D</b><span>停用交換器的 ARP 檢查</span></label>
+    </div></fieldset></li>
+    <li id="q12"><fieldset><legend><span class="number">12.</span> 一個 HTTPS 應用已停用 TLS 壓縮，但仍會壓縮含敏感值的 HTTP 回應。稽核特別要求檢查 HTTP 壓縮相關側通道。哪個配對合適？</legend><div class="options">
+      <label><input type="radio" name="q12" value="A"><b>A</b><span>CRIME，繼續只檢查 TLS 壓縮</span></label><label><input type="radio" name="q12" value="B"><b>B</b><span>Heartbleed，僅在 WAF 加入來源限制</span></label><label><input type="radio" name="q12" value="C"><b>C</b><span>ARP Spoofing，啟用 DAI</span></label><label><input type="radio" name="q12" value="D"><b>D</b><span>BREACH，評估敏感 HTTP 回應的壓縮處理</span></label>
+    </div></fieldset></li>
+    <li id="q13"><fieldset><legend><span class="number">13.</span> 全站已用 HTTPS，但登入 Session ID 仍是容易推測的連號，登出後伺服器也保留舊會話。哪項改動能處理這兩個問題？</legend><div class="options">
+      <label><input type="radio" name="q13" value="A"><b>A</b><span>只加入 HSTS</span></label><label><input type="radio" name="q13" value="B"><b>B</b><span>用密碼學安全隨機值，並在伺服器端登出時使舊會話失效</span></label><label><input type="radio" name="q13" value="C"><b>C</b><span>只設定 Cookie 的 SameSite</span></label><label><input type="radio" name="q13" value="D"><b>D</b><span>將連號轉為 Base64 字串</span></label>
+    </div></fieldset></li>
+    <li id="q14"><fieldset><legend><span class="number">14.</span> 每位員工都能正確登入，但客服 A 改用另一個合法工單編號，就能讀到同權限客服 B 的保密案件。依 OWASP 2021，應優先修正哪項風險？</legend><div class="options">
+      <label><input type="radio" name="q14" value="A"><b>A</b><span>A07 識別與驗證失效，強制 MFA</span></label><label><input type="radio" name="q14" value="B"><b>B</b><span>A03 注入，把工單編號限定為數字</span></label><label><input type="radio" name="q14" value="C"><b>C</b><span>A02 密碼學失效，升級 TLS</span></label><label><input type="radio" name="q14" value="D"><b>D</b><span>A01 存取控制失效，在伺服器逐筆檢查工單權限</span></label>
+    </div></fieldset></li>
+    <li id="q15"><fieldset><legend><span class="number">15.</span> 連結預覽功能由應用伺服器依提交的 URL 擷取內容，稽核發現它可連到不應開放的內部服務。哪一組分類與防護最合適？</legend><div class="options">
+      <label><input type="radio" name="q15" value="A"><b>A</b><span>SSRF，限制目的地及協定，並管控伺服器對外連線</span></label><label><input type="radio" name="q15" value="B"><b>B</b><span>XSS，以參數化查詢保護資料庫</span></label><label><input type="radio" name="q15" value="C"><b>C</b><span>CSRF，只加入 HttpOnly</span></label><label><input type="radio" name="q15" value="D"><b>D</b><span>IP Spoofing，只改用較強的登入密碼</span></label>
+    </div></fieldset></li>
+    <li id="q16"><fieldset><legend><span class="number">16.</span> 兩個辦公室由各自的閘道器建立 VPN，要求封裝整個原始 IP 封包，並在外部網路路由至對方閘道器。應選什麼？</legend><div class="options">
+      <label><input type="radio" name="q16" value="A"><b>A</b><span>IPsec 傳輸模式，沿用原始 IP 標頭作為外層</span></label><label><input type="radio" name="q16" value="B"><b>B</b><span>SSL VPN Portal，讓每名使用者透過瀏覽器進入</span></label><label><input type="radio" name="q16" value="C"><b>C</b><span>IPsec 通道模式，封裝原始封包並加外層 IP 標頭</span></label><label><input type="radio" name="q16" value="D"><b>D</b><span>只增加應用程式的 Session 逾時</span></label>
+    </div></fieldset></li>
+    <li id="q17"><fieldset><legend><span class="number">17.</span> 管理員封鎖所有 TCP 53 後，部分合法 DNS 查詢失敗。下列哪個判斷最恰當？</legend><div class="options">
+      <label><input type="radio" name="q17" value="A"><b>A</b><span>一般 DNS 永遠只用 UDP 53，故與規則無關</span></label><label><input type="radio" name="q17" value="B"><b>B</b><span>一般 DNS 也可能使用 TCP 53，應按必要資料流設定授權</span></label><label><input type="radio" name="q17" value="C"><b>C</b><span>應改允許 UDP 123，因為 NTP 可替代 DNS</span></label><label><input type="radio" name="q17" value="D"><b>D</b><span>TCP 53 全部屬於 DNS 區域傳送</span></label>
+    </div></fieldset></li>
+    <li id="q18"><fieldset><legend><span class="number">18.</span> 備份主機設為 <code>192.168.222.70/26</code>。它所在子網路的廣播位址是什麼？</legend><div class="options">
+      <label><input type="radio" name="q18" value="A"><b>A</b><span><code>192.168.222.127</code></span></label><label><input type="radio" name="q18" value="B"><b>B</b><span><code>192.168.222.255</code></span></label><label><input type="radio" name="q18" value="C"><b>C</b><span><code>192.168.222.64</code></span></label><label><input type="radio" name="q18" value="D"><b>D</b><span><code>192.168.222.126</code></span></label>
+    </div></fieldset></li>
+    <li id="q19"><fieldset><legend><span class="number">19.</span> 員工 VLAN 不應連到設備管理 VLAN。外部防火牆已封鎖該存取，實測仍可連通。路徑追查顯示兩區透過核心交換器直接轉送。下一步是什麼？</legend><div class="options">
+      <label><input type="radio" name="q19" value="A"><b>A</b><span>在外部防火牆重複新增一條拒絕規則</span></label><label><input type="radio" name="q19" value="B"><b>B</b><span>只更改兩個 VLAN 的識別號</span></label><label><input type="radio" name="q19" value="C"><b>C</b><span>關閉管理區的防火牆日誌</span></label><label><input type="radio" name="q19" value="D"><b>D</b><span>核對核心的 L3 路徑，在實際轉送路徑套用 ACL 或防火牆政策</span></label>
+    </div></fieldset></li>
+    <li id="q20"><fieldset><legend><span class="number">20.</span> 稽核員比對核准清單和實際設定後，發現管理埠多開。下列哪一項屬於 PDCA 的 Act？</legend><div class="options">
+      <label><input type="radio" name="q20" value="A"><b>A</b><span>比對實際設定與清單，列出差異證據</span></label><label><input type="radio" name="q20" value="B"><b>B</b><span>盤點使用者人數，預留未來 IP 空間</span></label><label><input type="radio" name="q20" value="C"><b>C</b><span>移除多餘規則、修正變更程序並驗證措施</span></label><label><input type="radio" name="q20" value="D"><b>D</b><span>首次依核准清單套用規則並測試連線</span></label>
+    </div></fieldset></li>
+  </ol>
+  </section>
+
+  <section aria-labelledby="multi-title">
+  <h2 id="multi-title">第二部分｜情境複選題</h2>
+  <ol class="questions" start="21">
+    <li id="q21"><fieldset><legend><span class="number">21.</span> 機房改用光纖，新路線有干擾與未授權接觸的疑慮。哪些是合適的技術判斷或處置？</legend><div class="options">
+      <label><input type="checkbox" name="q21" value="A"><b>A</b><span>光纖適合跨建築、高頻寬與強電磁干擾路線</span></label><label><input type="checkbox" name="q21" value="B"><b>B</b><span>只要換成光纖，應用就可取消通訊加密</span></label><label><input type="checkbox" name="q21" value="C"><b>C</b><span>控制機房與布線接觸，並為關鍵連線規劃備援</span></label><label><input type="checkbox" name="q21" value="D"><b>D</b><span>為保護傳輸內容，仍可使用適當的加密與身分驗證</span></label><label><input type="checkbox" name="q21" value="E"><b>E</b><span>用 FCS／CRC 驗證傳輸雙方的身分</span></label>
+    </div></fieldset></li>
+    <li id="q22"><fieldset><legend><span class="number">22.</span> 辦公室同時發現 MAC 表異常與 ARP 快取被污染。下列哪些說法正確？</legend><div class="options">
+      <label><input type="checkbox" name="q22" value="A"><b>A</b><span>Port Security 可限制接入埠可學習的來源 MAC 數量</span></label><label><input type="checkbox" name="q22" value="B"><b>B</b><span>DAI 可依 DHCP Snooping 綁定資料檢查 ARP 對應</span></label><label><input type="checkbox" name="q22" value="C"><b>C</b><span>DAI 的判斷只要計算 ARP 封包數量就足夠</span></label><label><input type="checkbox" name="q22" value="D"><b>D</b><span>架設 VPN 後，受污染的 ARP 快取會由 VPN 自動修正</span></label><label><input type="checkbox" name="q22" value="E"><b>E</b><span>正確驗證對方的 TLS 可保護被攔截流量的機密性</span></label>
+    </div></fieldset></li>
+    <li id="q23"><fieldset><legend><span class="number">23.</span> 公司同時部署 HTTPS 與站點對站點 IPsec。下列哪些審查結論正確？</legend><div class="options">
+      <label><input type="checkbox" name="q23" value="A"><b>A</b><span>IPsec 傳輸模式保留原始 IP 標頭，主要保護上層內容</span></label><label><input type="checkbox" name="q23" value="B"><b>B</b><span>IPsec 通道模式可封裝原始 IP 封包並加外層 IP 標頭</span></label><label><input type="checkbox" name="q23" value="C"><b>C</b><span>IKE 協商金鑰與安全關聯，Anti-replay 處理舊封包重送風險</span></label><label><input type="checkbox" name="q23" value="D"><b>D</b><span>部署 mTLS 時，伺服器與用戶端須驗證對方憑證</span></label><label><input type="checkbox" name="q23" value="E"><b>E</b><span>HTTPS 只要有加密，即可接受名稱不符的憑證</span></label>
+    </div></fieldset></li>
+    <li id="q24"><fieldset><legend><span class="number">24.</span> 調查發現多個第三方 UDP 服務向同一受害者送出大型回應。證據顯示請求宣告受害者 IP 作為來源，且請求遠小於回應。哪些判斷正確？</legend><div class="options">
+      <label><input type="checkbox" name="q24" value="A"><b>A</b><span>第三方把回應送給受害者，符合反射</span></label><label><input type="checkbox" name="q24" value="B"><b>B</b><span>有反射就能排除放大</span></label><label><input type="checkbox" name="q24" value="C"><b>C</b><span>小請求引出大回應，符合放大</span></label><label><input type="checkbox" name="q24" value="D"><b>D</b><span>調高後端 TCP 的半開連線上限即可處理已滿的接取線路</span></label><label><input type="checkbox" name="q24" value="E"><b>E</b><span>來源位址驗證及上游清洗可分別針對偽造來源、受害者頻寬瓶頸</span></label>
+    </div></fieldset></li>
+    <li id="q25"><fieldset><legend><span class="number">25.</span> 企業要降低 Web Session 外洩與冒用風險。下列哪些說法正確？</legend><div class="options">
+      <label><input type="checkbox" name="q25" value="A"><b>A</b><span>HttpOnly 設定後，XSS 腳本連代替使用者送請求也做不到</span></label><label><input type="checkbox" name="q25" value="B"><b>B</b><span>Secure 限制 Cookie 經安全連線傳送</span></label><label><input type="checkbox" name="q25" value="C"><b>C</b><span>使用者關閉分頁時，伺服器的 Session 必然立即失效</span></label><label><input type="checkbox" name="q25" value="D"><b>D</b><span>SameSite 可減少部分跨站請求攜帶 Cookie 的風險</span></label><label><input type="checkbox" name="q25" value="E"><b>E</b><span>權限變更後更新 Session ID，登出與逾時由伺服器執行失效</span></label>
+    </div></fieldset></li>
+    <li id="q26"><fieldset><legend><span class="number">26.</span> 某應用的設計文件把會話控制、資料表示和 Web 保護都寫在「上三層」。哪些敘述適合保留？</legend><div class="options">
+      <label><input type="checkbox" name="q26" value="A"><b>A</b><span>會議層的控制 Token 可協調發話順序或關鍵操作</span></label><label><input type="checkbox" name="q26" value="B"><b>B</b><span>把敏感資料轉成 Base64 就可滿足機密性要求</span></label><label><input type="checkbox" name="q26" value="C"><b>C</b><span>協定若支援同步點，故障後可從適當檢查點繼續</span></label><label><input type="checkbox" name="q26" value="D"><b>D</b><span>HTTPS 經 TCP 傳輸時，由 TLS 取代 TCP 的交握、排序與重送功能</span></label><label><input type="checkbox" name="q26" value="E"><b>E</b><span>應用程式的每個 Session 必須剛好等於一條 TCP 連線</span></label>
+    </div></fieldset></li>
+    <li id="q27"><fieldset><legend><span class="number">27.</span> 對同一網站做 OWASP 2021 風險分類。下列哪些「發現 → 分類」配對正確？</legend><div class="options">
+      <label><input type="checkbox" name="q27" value="A"><b>A</b><span>已登入的使用者可操作無權限的管理功能 → A01</span></label><label><input type="checkbox" name="q27" value="B"><b>B</b><span>輸入成為瀏覽器執行的腳本 → A03</span></label><label><input type="checkbox" name="q27" value="C"><b>C</b><span>系統開啟目錄清單 → A04</span></label><label><input type="checkbox" name="q27" value="D"><b>D</b><span>只查到使用含已知漏洞的舊版本 → A08</span></label><label><input type="checkbox" name="q27" value="E"><b>E</b><span>更新流程接受來源未經驗證的套件 → A08</span></label>
+    </div></fieldset></li>
+    <li id="q28"><fieldset><legend><span class="number">28.</span> 同仁要跨裝置管理郵件，並收到一封要求立刻重設密碼的通知。下列哪些處理或說法正確？</legend><div class="options">
+      <label><input type="checkbox" name="q28" value="A"><b>A</b><span>主要用 POP3 在多台裝置同步伺服器資料夾與已讀狀態</span></label><label><input type="checkbox" name="q28" value="B"><b>B</b><span>用 IMAP 同步伺服器信箱和資料夾狀態</span></label><label><input type="checkbox" name="q28" value="C"><b>C</b><span>使用 SMTP Submission 寄信，常見 TCP 587</span></label><label><input type="checkbox" name="q28" value="D"><b>D</b><span>自行開啟官方入口或透過已知聯絡方式確認通知</span></label><label><input type="checkbox" name="q28" value="E"><b>E</b><span>寄件者顯示名稱正常，就可以直接從信中的連結登入</span></label>
+    </div></fieldset></li>
+    <li id="q29"><fieldset><legend><span class="number">29.</span> DMZ 網站要讀取內部資料庫，設備管理與備份也須分區。哪些規劃符合講義原則？</legend><div class="options">
+      <label><input type="checkbox" name="q29" value="A"><b>A</b><span>由外部到 DMZ 只開對外網站需要的服務</span></label><label><input type="checkbox" name="q29" value="B"><b>B</b><span>只要 Web 站在 DMZ，就對所有 DMZ 主機開放內部資料庫服務</span></label><label><input type="checkbox" name="q29" value="C"><b>C</b><span>指定 DMZ Web 主機、資料庫目的位址、服務與方向，核對規則順序</span></label><label><input type="checkbox" name="q29" value="D"><b>D</b><span>開啟跨 VLAN 路由後，VLAN 本身會自動拒絕未授權的跨區連線</span></label><label><input type="checkbox" name="q29" value="E"><b>E</b><span>管理通道與一般服務分區，備份區只開必要通訊</span></label>
+    </div></fieldset></li>
+    <li id="q30"><fieldset><legend><span class="number">30.</span> 監控依序看到多次 <code>4625</code>、異常來源的 <code>4624</code>，再看到 <code>4732</code>。稍後另有 <code>4719</code>。哪些判讀正確？</legend><div class="options">
+      <label><input type="checkbox" name="q30" value="A"><b>A</b><span>4624 代表帳號遭入侵已經證實</span></label><label><input type="checkbox" name="q30" value="B"><b>B</b><span>4625 是登入失敗，4624 是登入成功，可交叉比對來源與時間</span></label><label><input type="checkbox" name="q30" value="C"><b>C</b><span>4719 直接表示安全性稽核日誌已被清除</span></label><label><input type="checkbox" name="q30" value="D"><b>D</b><span>4732 表示成員被加入啟用安全性的本機群組，應查群組、操作者及是否核准</span></label><label><input type="checkbox" name="q30" value="E"><b>E</b><span>4719 是系統稽核原則變更，應檢查具體改動</span></label>
+    </div></fieldset></li>
+    <li id="q31"><fieldset><legend><span class="number">31.</span> 兩個漏洞分數分別為 CVSS v3.1 的 9.8 與 8.0。後者在對外系統上，且已有利用跡象。哪些處置原則正確？</legend><div class="options">
+      <label><input type="checkbox" name="q31" value="A"><b>A</b><span>依 v3.1 分級，9.8 是嚴重，8.0 是高</span></label><label><input type="checkbox" name="q31" value="B"><b>B</b><span>有 CVE 編號就可斷定組織所有同品牌產品都受影響</span></label><label><input type="checkbox" name="q31" value="C"><b>C</b><span>先比對受影響的產品、版本、元件及設定</span></label><label><input type="checkbox" name="q31" value="D"><b>D</b><span>實際優先順序還要考慮對外曝險、利用情形及資產重要性</span></label><label><input type="checkbox" name="q31" value="E"><b>E</b><span>部署修補或緩解後重新驗證並記錄結果</span></label>
+    </div></fieldset></li>
+    <li id="q32"><fieldset><legend><span class="number">32.</span> 防火牆上有對 DMZ 網站的 <code>ALLOW</code> 與大量對其他服務的 <code>DROP</code>，使用者回報網站仍失敗。哪些調查做法合理？</legend><div class="options">
+      <label><input type="checkbox" name="q32" value="A"><b>A</b><span>先查 <code>#Fields</code> 與時區，再核對來源、目的、協定、埠和方向</span></label><label><input type="checkbox" name="q32" value="B"><b>B</b><span>有 ALLOW 就可結案，因為應用程式一定已正常回應</span></label><label><input type="checkbox" name="q32" value="C"><b>C</b><span>將 ALLOW 與網站、後端或中間控制點的紀錄交叉比對</span></label><label><input type="checkbox" name="q32" value="D"><b>D</b><span>結合頻率、目的埠分布及環境基準，判斷大量 DROP 的原因</span></label><label><input type="checkbox" name="q32" value="E"><b>E</b><span>凡有大量 DROP 就可判定入侵已成功</span></label>
+    </div></fieldset></li>
+  </ol>
+  </section>
+
+    <div class="exam-actions" id="exam-actions" hidden>
+      <span id="answered-count" role="status"></span>
+      <button type="submit" id="submit-exam">交卷並計分</button>
+    </div>
+  </form>
+
+  <section class="answers" id="results" aria-labelledby="results-title" hidden>
+    <h2 id="results-title" tabindex="-1">成績與錯題解析</h2>
+    <div class="result-card"><p class="score" id="score"></p><p class="meta" id="result-summary"></p></div>
+    <div class="retry-actions">
+      <button type="button" id="restart-exam">重新作答</button>
+      <button type="button" id="retry-missed">只重做錯題</button>
+    </div>
+    <h3 id="review-title">答錯與未作答的題目</h3>
+    <ol class="review" id="review" aria-labelledby="review-title"></ol>
+    <p class="source">命題來源為〈網路架構與部署安全〉第 2 天與第 3 天考前重點講義。OWASP 採 2021 版，CVSS 採 v3.1。</p>
+    <p class="back"><a href="#top">返回試卷開頭</a>　<a href="index.html">回到互動簡報</a></p>
+  </section>
+
+  <template id="answer-data">
+    <ol class="rationales">
+      <li data-question="q1" data-answer="B">光纖符合長距離骨幹及強電磁干擾的條件。Cat6A 的 10 Gbps 典型通道為 100 公尺，Cat8 約 30 公尺。題目的跨建築距離與干擾是關鍵。<small>第 2 天，第 2 頁。</small></li>
+      <li data-question="q2" data-answer="D">A、C 彼此聽不到，卻同時傳給 B，是隱藏節點。RTS／CTS 可減輕影響。CSMA/CD 典型用於傳統共享半雙工 Ethernet，CRC 用於偵測傳輸錯誤。<small>第 2 天，第 2–3 頁。</small></li>
+      <li data-question="q3" data-answer="A">題目指出交換器的 MAC 學習與表格資源出現異常。Port Security 限制 MAC 學習量，DAI 查的是 IP 與 MAC 的 ARP 映射。<small>第 2 天，第 3 頁。</small></li>
+      <li data-question="q4" data-answer="C">閘道器 IP 映射到錯誤 MAC 是 ARP 快取污染的典型線索。DAI 可用可信 DHCP 綁定比對，單純限制 MAC 數量沒有驗證映射。<small>第 2 天，第 3 頁。</small></li>
+      <li data-question="q5" data-answer="B">IP 目的位址指向網站，鏈結層目的位址指向本鏈路的下一跳。跨網段時，筆電通常向 ARP 查預設閘道器的 MAC。<small>第 2 天，第 3 頁。</small></li>
+      <li data-question="q6" data-answer="A">題目是封包來源 IP 宣告錯誤。由入口按介面的合法來源範圍過濾，可以在該路徑針對來源 IP 偽造。<small>第 2 天，第 5 頁。</small></li>
+      <li data-question="q7" data-answer="D">IPv6 為 128 bits，鄰居探索使用 ICMPv6 的 NDP。網路改用 IPv6 後，是否有 IPsec 保護取決於部署和設定。<small>第 2 天，第 5 頁。</small></li>
+      <li data-question="q8" data-answer="C">TCP 依序交付位元組，應用程式的一次讀取可能涵蓋多次寫入，因此應用需要自行界定訊息。UDP 保留資料報邊界。<small>第 2 天，第 6 頁。</small></li>
+      <li data-question="q9" data-answer="C">缺少最後 ACK 且半開狀態累積，是 SYN Flood 的判斷線索。SYN Cookies 與連線管理針對交握狀態，HTTP 防護主要作用在後續應用請求。<small>第 2 天，第 6–7 頁。</small></li>
+      <li data-question="q10" data-answer="A">瓶頸在進入企業之前的外線頻寬。上游過濾或清洗可在流量抵達瓶頸前處理。只在企業內部加 WAF 或運算容量無法恢復線路頻寬。<small>第 2 天，第 7 頁。</small></li>
+      <li data-question="q11" data-answer="B">慢速 HTTP 請求長時間占住連線，應以逾時、最低速率與連線限制縮短資源被占用的時間。SYN Cookies 處理的是 TCP 交握階段。<small>第 2 天，第 7 頁。</small></li>
+      <li data-question="q12" data-answer="D">BREACH 的考點是 HTTP 壓縮造成的側通道。CRIME 中講義要辨識的是 TLS 壓縮。TLS 壓縮停用與 HTTP 敏感回應的壓縮處理是兩個設定層次。<small>第 2 天，第 8 頁。</small></li>
+      <li data-question="q13" data-answer="B">安全隨機值防止預測，伺服器端失效防止登出後繼續重用。HSTS、SameSite 和 Base64 都不能同時處理題目給的兩項缺失。<small>第 3 天，第 1–2 頁。</small></li>
+      <li data-question="q14" data-answer="D">合法登入後存取同權限同事的資料是水平越權，重點是伺服器端逐筆授權，對應 A01。加強登入驗證或格式檢查之後，仍要做物件權限檢查。<small>第 3 天，第 3–4 頁。</small></li>
+      <li data-question="q15" data-answer="A">請求是由伺服器發出，對應 SSRF。檢查目的地、協定、解析及轉址，並限制對外連線，可直接作用在受影響的請求路徑。<small>第 3 天，第 4 頁。</small></li>
+      <li data-question="q16" data-answer="C">站點對站點且要封裝原始 IP 封包，對應通道模式。傳輸模式保留原始 IP 標頭，主要保護上層內容。<small>第 2 天，第 5、8 頁。</small></li>
+      <li data-question="q17" data-answer="B">一般 DNS 解析也可能使用 TCP 53，不能把它全部視為區域傳送。依業務需求和規則方向允許必要 DNS 流量。<small>第 2 天，第 6 頁。第 3 天，第 10 頁。</small></li>
+      <li data-question="q18" data-answer="A"><code>/26</code> 每段 64 個位址。<code>.70</code> 落在 <code>.64–.127</code>，<code>.64</code> 是網路位址，<code>.127</code> 是廣播，<code>.126</code> 是最後可配置的主機位址。<small>第 3 天，第 6 頁，依講義例題延伸。</small></li>
+      <li data-question="q19" data-answer="D">流量可經核心交換器直接跨 VLAN 路由。控制要在實際路徑生效。外部防火牆可能從未看到該內部流量。<small>第 3 天，第 5–6 頁。</small></li>
+      <li data-question="q20" data-answer="C">Act 包含落實改善、處理原因與驗證。列出差異是 Check，規劃容量是 Plan，首次套用規則是 Do。<small>第 3 天，第 7 頁。</small></li>
+    </ol>
+    <ol class="rationales" start="21">
+      <li data-question="q21" data-answer="ACD">光纖符合距離與抗干擾，物理接觸和斷線風險由實體管控及備援處理，通訊內容仍靠加密及驗證。B 把媒介特性當成保密，E 把錯誤偵測當作身分驗證。<small>第 2 天，第 2 頁。</small></li>
+      <li data-question="q22" data-answer="ABE">A 針對 MAC 學習，B 針對 ARP 映射，E 保護攔截後的通訊內容。C 的計數無法完成對應檢查，D 的 VPN 保護也不會修改已受污染的 ARP 快取。<small>第 2 天，第 3、8 頁。</small></li>
+      <li data-question="q23" data-answer="ABCD">傳輸模式保留原標頭，通道模式有新外層標頭。IKE 負責協商，Anti-replay 處理舊封包重送，mTLS 要雙向驗證。忽略憑證名稱仍有冒充風險。<small>第 2 天，第 5、8 頁。</small></li>
+      <li data-question="q24" data-answer="ACE">第三方回給受害者是反射，回應大於請求是放大，兩者可同時成立。D 處理 TCP 狀態，題幹的頻寬問題需要上游措施。<small>第 2 天，第 5、7 頁。</small></li>
+      <li data-question="q25" data-answer="BDE">Secure 作用於安全連線，SameSite 限制跨站攜帶，伺服器負責 Session 生命週期。HttpOnly 的作用是限制 JavaScript 讀 Cookie，關閉分頁也無法單獨證明伺服器已銷毀 Session。<small>第 3 天，第 2 頁。</small></li>
+      <li data-question="q26" data-answer="AC">控制 Token 與同步點是會議層概念。Base64 屬編碼。HTTPS 經 TCP 傳輸時，TCP 仍提供可靠且依序的傳輸，TLS 負責通訊安全。應用 Session 的生命週期可跨多條 TCP 連線。<small>第 2 天，第 6、8 頁。第 3 天，第 1–2 頁。</small></li>
+      <li data-question="q27" data-answer="ABE">越權是 A01，XSS 在 2021 版屬 A03，不可信更新屬 A08。目錄清單偏向 A05 設定錯誤，含已知漏洞的舊版元件偏向 A06。<small>第 3 天，第 3–4 頁。</small></li>
+      <li data-question="q28" data-answer="BCD">IMAP 支援跨裝置同步，SMTP Submission 提交要寄出的郵件。官方入口或已知聯絡方式可確認通知。POP3 主要下載郵件，寄件名稱可仿冒。<small>第 2 天，第 6 頁。第 3 天，第 1–2 頁。</small></li>
+      <li data-question="q29" data-answer="ACE">區域間按業務需求做正面表列，來源、目的、服務與方向要明確。整區放行超過必要權限，跨 VLAN 路由的允許或拒絕也須由實際路徑的政策決定。<small>第 3 天，第 5–6 頁。</small></li>
+      <li data-question="q30" data-answer="BDE">4625 記錄登入失敗，4624 記錄登入成功，可依時間與來源關聯。4732 對應本機群組成員新增，4719 是稽核原則變更。清除安全性稽核日誌的事件碼為 1102。仍須查證操作是否獲得授權。<small>第 3 天，第 9 頁。</small></li>
+      <li data-question="q31" data-answer="ACDE">先判定受影響版本，再結合曝險與業務影響排程。CVSS 嚴重度提供共同尺度，CVE 編號只用來識別漏洞，處置後還要驗證與留證。<small>第 3 天，第 8 頁。</small></li>
+      <li data-question="q32" data-answer="ACD">日誌欄位、時區及多處證據合起來才能還原事件。ALLOW 只反映該控制點，DROP 只說明該流量在此被拒絕，是否為攻擊及攻擊結果要另外查證。<small>第 3 天，第 10 頁。</small></li>
+    </ol>
+  </template>
+</main>
+<script>
+  const exam = document.querySelector('#exam');
+  const submit = document.querySelector('#submit-exam');
+  const results = document.querySelector('#results');
+  const review = document.querySelector('#review');
+  const retry = document.querySelector('#retry-missed');
+  const roundScope = document.querySelector('#round-scope');
+  const questions = [...exam.querySelectorAll('.questions > li')];
+  const questionGroups = [...exam.querySelectorAll('section')];
+  const answers = new Map([...document.querySelector('#answer-data').content.querySelectorAll('[data-question]')]
+    .map(answer => [answer.dataset.question, answer]));
+  let activeQuestions = questions;
+  let missedQuestions = [];
+
+  function pointsFor(question) {
+    return question.querySelector('input').type === 'radio' ? 2 : 5;
+  }
+
+  function updateAnsweredCount() {
+    const answered = activeQuestions.filter(question => question.querySelector('input:checked')).length;
+    document.querySelector('#answered-count').textContent = `已作答 ${answered}／${activeQuestions.length} 題`;
+  }
+
+  function startRound(selectedQuestions, retryOnly) {
+    activeQuestions = selectedQuestions;
+    const included = new Set(activeQuestions);
+    exam.reset();
+    for (const question of questions) {
+      question.hidden = !included.has(question);
+      question.querySelector('fieldset').disabled = question.hidden;
+    }
+    for (const group of questionGroups) {
+      group.hidden = !group.querySelector('.questions > li:not([hidden])');
+    }
+
+    results.hidden = true;
+    document.querySelector('#results-link').hidden = true;
+    document.querySelector('#score').textContent = '';
+    document.querySelector('#result-summary').textContent = '';
+    document.querySelector('#review-title').textContent = '答錯與未作答的題目';
+    review.replaceChildren();
+    review.hidden = false;
+    submit.disabled = false;
+    submit.textContent = '交卷並計分';
+
+    const maximum = activeQuestions.reduce((sum, question) => sum + pointsFor(question), 0);
+    const mode = retryOnly ? '錯題重做' : '全卷重新作答';
+    roundScope.textContent = `${mode}｜本輪 ${activeQuestions.length} 題，滿分 ${maximum} 分`;
+    roundScope.hidden = false;
+    document.querySelector('#exam-overview').hidden = retryOnly;
+    updateAnsweredCount();
+    roundScope.focus({preventScroll: true});
+    roundScope.scrollIntoView({block: 'start'});
+  }
+
+  function describeChoices(choices) {
+    return choices.map(input => `${input.value}．${input.closest('label').querySelector('span').textContent.trim()}`).join('、');
+  }
+
+  function addReviewItem(question, selected, correct, answer) {
+    const item = document.createElement('li');
+    const title = document.createElement('h4');
+    const questionLink = document.createElement('a');
+    questionLink.href = `#${question.id}`;
+    questionLink.textContent = question.querySelector('legend').textContent.trim();
+    title.append(questionLink);
+    const response = document.createElement('p');
+    response.textContent = `你的作答　${selected.length ? describeChoices(selected) : '未作答'}`;
+    const solution = document.createElement('p');
+    solution.className = 'correct';
+    solution.textContent = `正確答案　${describeChoices(correct)}`;
+    const explanation = document.createElement('p');
+    explanation.append('解析　', ...[...answer.childNodes].map(node => node.cloneNode(true)));
+    item.append(title, response, solution, explanation);
+    review.append(item);
+  }
+
+  exam.addEventListener('submit', event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+
+    let score = 0;
+    let correctCount = 0;
+    let unanswered = 0;
+    let total = 0;
+
+    missedQuestions = [];
+    for (const question of activeQuestions) {
+      const answer = answers.get(question.id);
+      const choices = [...question.querySelectorAll('input')];
+      const selected = choices.filter(input => input.checked);
+      const correct = choices.filter(input => answer.dataset.answer.includes(input.value));
+      const points = pointsFor(question);
+      total += points;
+
+      if (selected.length === correct.length && selected.every((input, index) => input === correct[index])) {
+        score += points;
+        correctCount += 1;
+      } else {
+        if (selected.length === 0) unanswered += 1;
+        missedQuestions.push(question);
+        addReviewItem(question, selected, correct, answer);
+      }
+      question.querySelector('fieldset').disabled = true;
+    }
+
+    submit.disabled = true;
+    submit.textContent = '已交卷';
+    const wrongCount = activeQuestions.length - correctCount - unanswered;
+    document.querySelector('#score').textContent = `總分 ${score}／${total} 分`;
+    document.querySelector('#result-summary').textContent = `答對 ${correctCount} 題，答錯 ${wrongCount} 題，未作答 ${unanswered} 題。`;
+    retry.disabled = missedQuestions.length === 0;
+    if (review.childElementCount === 0) {
+      document.querySelector('#review-title').textContent = '全部答對';
+      review.hidden = true;
+    }
+    results.hidden = false;
+    document.querySelector('#results-link').hidden = false;
+    document.querySelector('#results-title').focus({preventScroll: true});
+    results.scrollIntoView({block: 'start'});
+  });
+
+  document.querySelector('#restart-exam').addEventListener('click', () => startRound(questions, false));
+  retry.addEventListener('click', () => startRound(missedQuestions, true));
+  exam.addEventListener('change', updateAnsweredCount);
+  window.addEventListener('pageshow', updateAnsweredCount);
+  updateAnsweredCount();
+  document.querySelector('#exam-actions').hidden = false;
+  document.querySelector('#print').addEventListener('click', () => window.print());
+</script>
+</body>
+</html>
